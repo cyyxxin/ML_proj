@@ -34,13 +34,19 @@ def main():
     else:
         print(f"Using existing features: {FEATURES}")
 
-    # The feature-selection file is imported by RF scripts, not run separately.
+    # The feature-selection files are imported by the model scripts, not run separately.
     run_script("random_forest/rf_feature_importance.py")
     if args.tune:
         run_script("random_forest/rf_model_selection.py")
     run_script("random_forest/rf_final_test.py")
     run_script("random_forest/rf_confusion_matrix.py")
-    print("\nDone. RF results are in results/random_forest/", flush=True)
+
+    if args.tune:
+        run_script("svm/svm_model_selection.py")
+    run_script("svm/svm_final_test.py")
+    run_script("svm/svm_confusion_matrix.py")
+
+    print("\nDone. RF results are in results/random_forest/, SVM results are in results/svm/", flush=True)
 
 
 if __name__ == "__main__":
