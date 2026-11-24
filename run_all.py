@@ -1,4 +1,4 @@
-"""Run feature extraction + Random Forest and SVM (closed world, open-world binary).
+"""Run feature extraction + Random Forest and SVM (closed world, open-world binary and multi-class).
 
 python3 run_all.py             # Skip feature extraction if CSVs exist; skip tuning
 python3 run_all.py --extract   # Force feature extraction from the .pkl files
@@ -53,6 +53,10 @@ def main():
     if args.tune:
         run_script("svm/svm_open_world_binary_model_selection.py")
     run_script("svm/svm_open_world_binary.py")
+
+    if args.tune:
+        run_script("svm/svm_open_world_multi_model_selection.py")
+    run_script("svm/svm_open_world_multi.py")
 
     print(
         "\nDone. RF results are in results/random_forest/, SVM results are in results/svm/",
