@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+
+# Raw datasets (too large for git; symlinked in locally from the parent folder)
+mon_standard.pkl
+unmon_standard10.pkl
+unmon_standard10_3000.pkl
+
+# Generated outputs (regenerate with feature_extraction.py / run_all.py)
+features/
+open_world/
+results/
