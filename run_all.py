@@ -91,6 +91,14 @@ def main():
         run_script("random_forest/rf_final_test.py")
         run_script("random_forest/rf_confusion_matrix.py")
 
+        if args.tune:
+            run_script("random_forest/rf_open_world_binary_model_selection.py")
+        run_script("random_forest/rf_open_world_binary.py")
+
+        if args.tune:
+            run_script("random_forest/rf_open_world_multi_model_selection.py")
+        run_script("random_forest/rf_open_world_multi.py")
+
         print("Done. RF results are in results/random_forest/")
 
     # LOGISTIC REGRESSION

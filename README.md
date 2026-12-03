@@ -21,14 +21,20 @@ A machine learning pipeline for Website Fingerprinting utilizing network traffic
 
 ## Results Summary
 
-- Closed-world: all three models done (RF 87.8%, SVM 86.3%, LR 54.8% accuracy).
+| Model | Closed-world accuracy | Open-world binary accuracy | Open-world binary F1 | Open-world binary false positive rate | Open-world multiclass accuracy | Open-world multiclass macro F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Random Forest | 87.82% | 94.88% | 96.08% | 6.70% | 88.98% | 86.79% |
+| SVM | 86.32% | 93.91% | 95.34% | 8.10% | 88.69% | 86.60% |
+| Logistic Regression | 54.82% | 76.86% | 83.40% | 45.60% | — | — |
+
+Binary F1 treats monitored traffic as the positive class. The false positive rate is the share of unmonitored traces classified as monitored. Multiclass open world covers 95 monitored websites and one unmonitored class. The dashes indicate that the Logistic Regression pipeline only runs the binary open-world evaluation.
 
 ## Usage
 
-Run the full pipeline or specific models using `run_all.py`:
+Run the full pipeline or select a model with `run_all.py`. Random Forest and SVM each run closed-world, binary open-world, and multiclass open-world evaluations. Logistic Regression runs closed-world and binary open-world evaluations. Add `--tune` to run hyperparameter searches.
 
 ```bash
-# Run all models (using existing features)
+# Run all models (extract features if the CSVs are missing)
 python3 run_all.py
 
 # Force feature extraction and run all models
