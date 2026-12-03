@@ -3,6 +3,7 @@
 A machine learning pipeline for Website Fingerprinting utilizing network traffic features and multiple classifiers (Random Forest, Logistic Regression, and Support Vector Machines), including both closed-world and open-world evaluations.
 
 **Authors:**
+
 - Alette Mariane Braathen Sæveraas: IES26598
 - Arthur Loup Philippe Lefebvre: IES26748
 - Caroline Betele Stenbro: IES26542
@@ -16,6 +17,11 @@ A machine learning pipeline for Website Fingerprinting utilizing network traffic
 - `random_forest/`: Feature selection, feature importance analysis, model tuning, and evaluation for Random Forest.
 - `svm/`: Feature selection, model selection, open-world binary/multi-class classification, and final testing for SVM.
 - `run_all.py`: Script to run feature extraction and model pipelines.
+- `results/`: Generated metrics (CSV) and plots (confusion matrices, ROC/PR curves) per model. Not tracked in git; regenerate with `run_all.py`.
+
+## Results Summary
+
+- Closed-world: all three models done (RF 87.8%, SVM 86.3%, LR 54.8% accuracy).
 
 ## Usage
 
@@ -38,4 +44,5 @@ python3 run_all.py --tune
 ```
 
 ## AI Declaration
+
 AI tools were used as assistance for troubleshooting and refactoring poorly structured code. All AI-generated or assisted suggestions were used with caution, critically evaluated, and thoroughly verified before being integrated into the codebase.

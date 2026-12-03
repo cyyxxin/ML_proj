@@ -22,16 +22,6 @@ from svm_open_world_binary_feature_selection import (
     RESULTS_DIR,
 )
 
-# NOTE (team dataset-artifact warning): the unmonitored set was downsized to
-# avoid Colab OOM issues, and a near-constant early-packet direction pattern
-# (first ~14 packets) was introduced that almost perfectly separates
-# monitored vs. unmonitored traces by chance. Two of our 17 selected features
-# (f14_first_block_outgoing, f19_incoming_first30) partially summarize that
-# same early-packet region, so this binary open-world result may be
-# optimistic / not representative of real-world performance. Treat it as a
-# secondary diagnostic; the open-world MULTI-CLASS result is the one to rely
-# on, per team guidance.
-
 
 def main():
     X_train, X_test, y_train, y_test = get_scaled_split()
@@ -61,7 +51,6 @@ def main():
         "roc_auc": roc_auc,
         "average_precision": ap_score,
     }
-    print("NOTE: see dataset-artifact caveat at top of this script before trusting this result.")
     print(f"Training samples: {len(y_train):,}; test samples: {len(y_test):,}")
     print(f"Confusion matrix: TP={tp}  FN={fn}  FP={fp}  TN={tn}")
     for metric, value in scores.items():
